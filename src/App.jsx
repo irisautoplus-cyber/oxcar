@@ -35,6 +35,8 @@ import BecomeDeliveryPartner from './pages/BecomeDeliveryPartner';
 import OrderDelivery from './pages/OrderDelivery';
 import RealtimeChat from './pages/RealtimeChat';
 import SearchAlerts from './pages/SearchAlerts';
+import Login from './pages/Login';
+import Register from './pages/Register';
 import FloatingNewsBanner from './components/FloatingNewsBanner';
 import LeadCaptureWidget from './components/LeadCaptureWidget';
 import TopPromoBanner from './components/TopPromoBanner';
@@ -45,9 +47,9 @@ import WelcomeAdModal from './components/WelcomeAdModal';
 
 
 const AuthenticatedApp = () => {
-  const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
+  const { isLoadingAuth, authError } = useAuth();
 
-  if (isLoadingPublicSettings || isLoadingAuth) {
+  if (isLoadingAuth) {
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-slate-900">
         <div className="w-8 h-8 border-4 border-slate-700 border-t-orange-500 rounded-full animate-spin"></div>
@@ -65,6 +67,8 @@ const AuthenticatedApp = () => {
   return (
     <Routes>
       <Route path="/download" element={<DownloadPage />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/Home" element={<Home />} />
